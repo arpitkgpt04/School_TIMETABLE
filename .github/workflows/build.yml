@@ -1,0 +1,16 @@
+name: Build Windows EXE
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --windowed --name "TimetableManager" timetable_manager.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TimetableManager-EXE
+          path: dist/TimetableManager.exe
